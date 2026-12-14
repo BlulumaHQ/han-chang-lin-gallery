@@ -13,8 +13,8 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* HERO SLIDER — 3 random slides */}
-      <HeroSlider heroArtworks={heroArtworks} />
+      {/* HERO — Editorial Cover (Hero工廠 H10) */}
+      <HeroSlider />
 
       {/* ARTIST STATEMENT */}
       <section className="py-20 md:py-32 px-6 md:px-16">

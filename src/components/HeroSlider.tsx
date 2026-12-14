@@ -1,130 +1,138 @@
-import { useState, useEffect } from "react";
+// Hero工廠 H10 Editorial Cover — magazine-cover masthead on the designed slide,
+// then full-bleed painting details, each with its own issue number, copy and entrance.
+import type React from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import type { Artwork } from "@/data/artworks";
+import { HeroStage, type HeroSlide } from "@/components/hero-stage";
+import emitFlow2508 from "@/assets/emit-flow-2508.webp";
+import emitFlow1706 from "@/assets/emit-flow-1706.webp";
+import emitFlow2510 from "@/assets/emit-flow-2510.webp";
+import emitFlow1302 from "@/assets/emit-flow-1302.webp";
 
-interface Slide {
-  image: string;
-  alt: string;
-  lines: string[];
-  chinese: string[];
-  cta?: { label: string; to: string };
+// Fixed header is ~60px (mobile) / 64px (desktop); the hero sits below it.
+const HERO_H =
+  "h-[max(460px,min(560px,calc(100svh-180px)))] md:h-[min(70svh,640px)] lg:h-[max(500px,min(80svh,750px,calc(100svh-140px)))]";
+
+const IVORY = "#F7F5F0";
+const btnSolid =
+  "inline-flex items-center justify-center h-11 px-7 text-xs tracking-widest uppercase bg-[#F7F5F0] text-[#2E3238] hover:bg-white transition-colors";
+const btnLine =
+  "inline-flex items-center justify-center h-11 px-7 text-xs tracking-widest uppercase border border-[#F7F5F0]/50 text-[#F7F5F0] hover:bg-[#F7F5F0]/10 transition-colors";
+
+function Buttons({ primary, secondary }: { primary: [string, string]; secondary: [string, string] }) {
+  return (
+    <div data-hero-in className="mt-8 flex flex-wrap gap-3">
+      <Link to={primary[1]} className={btnSolid}>{primary[0]}</Link>
+      <Link to={secondary[1]} className={`${btnLine} max-sm:hidden`}>{secondary[0]}</Link>
+    </div>
+  );
 }
 
-const slideText: Omit<Slide, "image" | "alt">[] = [
+/* Slide 1 — the cover */
+function Cover() {
+  return (
+    <div className="mx-auto flex h-full max-w-[1320px] flex-col px-6 pb-16 pt-6 md:px-12 md:pt-8" style={{ color: IVORY }}>
+      <div data-hero-in className="flex items-center justify-between border-b border-[#F7F5F0]/25 pb-3 font-sans text-[11px] uppercase tracking-[0.28em] text-[#F7F5F0]/70">
+        <span>No. 01 · Vancouver</span>
+        <span className="hidden sm:inline">The Emit Flow Series · 2011–2025</span>
+        <span>林漢章</span>
+      </div>
+      <div className="grid flex-1 items-center gap-10 md:grid-cols-[1.25fr_1fr]">
+        <div>
+          <h1 data-hero-title className="font-serif font-light leading-[0.86] tracking-[-0.02em] text-[clamp(52px,min(10.5vw,14svh),168px)]">
+            John<br />Han-Chang<br /><em className="font-normal">Lin</em>
+          </h1>
+          <div data-hero-in className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1 font-serif text-xl italic text-[#F7F5F0]/85 md:text-2xl">
+            <span>Color as Meditation</span>
+            <span aria-hidden className="text-[#F7F5F0]/40">/</span>
+            <span>Flow as Expression</span>
+          </div>
+          <p data-hero-in className="mt-2 font-serif text-base text-[#F7F5F0]/60 md:text-lg">以色彩修行 · 讓靈魂流動</p>
+          <Buttons primary={["View Gallery", "/gallery"]} secondary={["About the Artist", "/about"]} />
+        </div>
+        <figure data-hero-in className="hidden md:block">
+          <img
+            src={emitFlow2508}
+            alt="Emit Flow #2508, abstract painting by John Han-Chang Lin"
+            className="mx-auto max-h-[min(46svh,420px)] w-auto max-w-full object-contain shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
+          />
+          <figcaption className="mt-4 flex justify-between font-sans text-[11px] uppercase tracking-[0.22em] text-[#F7F5F0]/60">
+            <span>On the cover</span>
+            <span>Emit Flow #2508 · 2025</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  );
+}
+
+/* Slides 2+ — painting details, cover-line layout */
+function Story({
+  no, eyebrow, title, body, zh, caption, primary, secondary,
+}: {
+  no: string; eyebrow: string; title: React.ReactNode; body: string; zh: string; caption: string;
+  primary: [string, string]; secondary: [string, string];
+}) {
+  return (
+    <div className="mx-auto flex h-full max-w-[1320px] flex-col px-6 pb-20 pt-6 md:px-12 md:pt-8" style={{ color: IVORY }}>
+      <div data-hero-in className="flex items-center justify-between font-sans text-[11px] uppercase tracking-[0.28em] text-[#F7F5F0]/80">
+        <span>No. {no}</span>
+        <span className="hidden sm:inline">{caption}</span>
+      </div>
+      <div className="mt-auto max-w-[760px]">
+        <p data-hero-in className="font-sans text-xs uppercase tracking-[0.28em] text-[#F7F5F0]/80">{eyebrow}</p>
+        <h2 data-hero-title className="mt-4 font-serif font-light leading-[0.98] text-[clamp(40px,min(6vw,10svh),92px)]">{title}</h2>
+        <p data-hero-in className="mt-5 max-w-[540px] font-sans text-base leading-relaxed text-[#F7F5F0]/90 md:text-lg">{body}</p>
+        <p data-hero-in className="mt-2 font-serif text-base text-[#F7F5F0]/70">{zh}</p>
+        <Buttons primary={primary} secondary={secondary} />
+      </div>
+    </div>
+  );
+}
+
+const SLIDES: HeroSlide[] = [
+  { kind: "designed", canvas: "none", reveal: "fade", textFx: "chars", content: <Cover /> },
   {
-    lines: ["John Han-Chang Lin", "Color as Meditation", "Flow as Expression"],
-    chinese: ["林漢章", "以色彩修行", "讓靈魂流動"],
-    cta: { label: "View Gallery", to: "/gallery" },
+    kind: "photo", src: emitFlow1706, alt: "Detail of Emit Flow #1706, deep blue abstract painting by John Han-Chang Lin", reveal: "zoom", textFx: "lines",
+    content: (
+      <Story no="02" eyebrow="The Practice" caption="Detail · Emit Flow #1706 · 2017"
+        title={<>Painting is a form<br />of <em>meditation.</em></>}
+        body="Layered flows of pigment, shaped by gravity and time rather than by the brush."
+        zh="繪畫是一種修行"
+        primary={["Read His Story", "/about"]} secondary={["View Gallery", "/gallery"]} />
+    ),
   },
   {
-    lines: ["Painting is a form of meditation."],
-    chinese: ["繪畫是一種修行"],
+    kind: "photo", src: emitFlow2510, alt: "Detail of Emit Flow #2510, earth-toned abstract landscape by John Han-Chang Lin", reveal: "slices", textFx: "blur",
+    content: (
+      <Story no="03" eyebrow="Available Work" caption="Detail · Emit Flow #2510 · 2025"
+        title={<>New paintings,<br /><em>2025.</em></>}
+        body="Selected works from the Emit Flow series are available to collectors."
+        zh="精選作品開放收藏洽詢"
+        primary={["View Gallery", "/gallery"]} secondary={["Collector Inquiry", "/contact"]} />
+    ),
   },
   {
-    lines: ["Pigment, Gravity, Time"],
-    chinese: ["顏料、重力與時間"],
-    cta: { label: "Explore the Work", to: "/gallery" },
+    kind: "photo", src: emitFlow1302, alt: "Detail of Emit Flow #1302, crimson and gold abstract painting by John Han-Chang Lin", reveal: "circle", textFx: "words",
+    content: (
+      <Story no="04" eyebrow="Exhibitions" caption="Detail · Emit Flow #1302 · 2013"
+        title={<>On the wall,<br /><em>in Vancouver.</em></>}
+        body="Shown with the Vancouver Chinese Artists Association, CCAFV and at Empty Wall Gallery."
+        zh="溫哥華展覽紀錄"
+        primary={["Exhibition History", "/exhibitions"]} secondary={["Contact the Studio", "/contact"]} />
+    ),
   },
 ];
 
-interface HeroSliderProps {
-  heroArtworks: Artwork[];
-}
-
-export default function HeroSlider({ heroArtworks }: HeroSliderProps) {
-  const [current, setCurrent] = useState(0);
-  const [zoom, setZoom] = useState(false);
-
-  const slides: Slide[] = heroArtworks.map((artwork, i) => ({
-    ...slideText[i],
-    image: artwork.image,
-    alt: `${artwork.title} abstract painting by John Han-Chang Lin`,
-  }));
-
-  useEffect(() => {
-    setZoom(false);
-    const zoomTimer = requestAnimationFrame(() => setZoom(true));
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 9000);
-    return () => {
-      clearInterval(interval);
-      cancelAnimationFrame(zoomTimer);
-    };
-  }, [current, slides.length]);
-
+export default function HeroSlider() {
   return (
-    <section className="relative h-screen w-full overflow-hidden">
-      {slides.map((slide, i) => (
-        <div
-          key={i}
-          className="absolute inset-0 transition-opacity duration-[2000ms] ease-in-out"
-          style={{ opacity: current === i ? 1 : 0 }}
-        >
-          <img
-            src={slide.image}
-            alt={slide.alt}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[9000ms] ease-out"
-            style={{ transform: current === i && zoom ? "scale(1.05)" : "scale(1)" }}
-          />
-        </div>
-      ))}
-
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-
-      {/* Text — lower-left */}
-      {slides.map((slide, i) => (
-        <div
-          key={i}
-          className="absolute inset-0 z-10 flex flex-col justify-end pb-16 md:pb-24 px-6 md:px-16 transition-opacity duration-[1500ms] ease-in-out"
-          style={{ opacity: current === i ? 1 : 0, pointerEvents: current === i ? "auto" : "none" }}
-        >
-          <div className="max-w-2xl">
-            {slide.lines.map((line, j) => (
-              <p
-                key={j}
-                className={
-                  j === 0
-                    ? "font-serif text-4xl md:text-6xl lg:text-7xl font-light text-primary-foreground leading-tight"
-                    : "font-serif text-lg md:text-xl text-primary-foreground/80 mt-2 font-light italic"
-                }
-              >
-                {line}
-              </p>
-            ))}
-            <div className="mt-3">
-              {slide.chinese.map((line, j) => (
-                <span key={j} className="font-serif text-base md:text-lg text-primary-foreground/60">
-                  {line}{j < slide.chinese.length - 1 ? " · " : ""}
-                </span>
-              ))}
-            </div>
-            {slide.cta && (
-              <div className="mt-8">
-                <Button variant="museum-light" size="lg" asChild>
-                  <Link to={slide.cta.to}>{slide.cta.label}</Link>
-                </Button>
-              </div>
-            )}
-          </div>
-        </div>
-      ))}
-
-      {/* Slide indicators */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className={`w-8 h-0.5 transition-all duration-500 ${
-              current === i ? "bg-primary-foreground" : "bg-primary-foreground/30"
-            }`}
-            aria-label={`Slide ${i + 1}`}
-          />
-        ))}
-      </div>
-    </section>
+    <div className="mt-[60px] md:mt-16">
+      <HeroStage
+        slides={SLIDES}
+        className={`bg-[#2E3238] ${HERO_H}`}
+        overlay="linear-gradient(0deg, rgba(24,26,30,0.82) 0%, rgba(24,26,30,0.45) 50%, rgba(24,26,30,0.35) 100%)"
+        designedBg="radial-gradient(120% 100% at 80% 30%, #3a3f46 0%, #2a2e34 50%, #1d2024 100%)"
+        accent={IVORY}
+      />
+    </div>
   );
 }
