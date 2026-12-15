@@ -8,9 +8,10 @@ import emitFlow1706 from "@/assets/emit-flow-1706.webp";
 import emitFlow2510 from "@/assets/emit-flow-2510.webp";
 import emitFlow1302 from "@/assets/emit-flow-1302.webp";
 
-// Fixed header is ~60px (mobile) / 64px (desktop); the hero sits below it.
+// Fixed header is 60px (mobile) / 64px (md+); the hero sits below it.
+// Phone: 100svh − 60 − 120. Laptop: 100svh − 64 − 64 so the next section peeks.
 const HERO_H =
-  "h-[max(460px,min(560px,calc(100svh-180px)))] md:h-[min(70svh,640px)] lg:h-[max(500px,min(80svh,750px,calc(100svh-140px)))]";
+  "h-[max(440px,min(560px,calc(100svh-180px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-128px)))]";
 
 const IVORY = "#F7F5F0";
 const btnSolid =
@@ -38,7 +39,7 @@ function Cover() {
       </div>
       <div className="grid flex-1 items-center gap-10 md:grid-cols-[1.25fr_1fr]">
         <div>
-          <h1 data-hero-title className="font-serif font-light leading-[0.86] tracking-[-0.02em] text-[clamp(52px,min(10.5vw,14svh),168px)]">
+          <h1 data-hero-title className="font-serif font-light leading-[0.86] tracking-[-0.02em] text-[clamp(48px,min(10.5vw,14svh),128px)]">
             John<br />Han-Chang<br /><em className="font-normal">Lin</em>
           </h1>
           <div data-hero-in className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1 font-serif text-xl italic text-[#F7F5F0]/85 md:text-2xl">
