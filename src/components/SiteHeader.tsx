@@ -23,12 +23,12 @@ export default function SiteHeader() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className={`font-sans text-xs tracking-widest uppercase transition-colors duration-300 ${
+              className={`whitespace-nowrap font-sans text-xs tracking-widest uppercase transition-colors duration-300 ${
                 location.pathname === item.path
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -41,7 +41,7 @@ export default function SiteHeader() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-foreground"
+          className="lg:hidden text-foreground"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -51,7 +51,7 @@ export default function SiteHeader() {
 
       {/* Mobile nav */}
       {open && (
-        <nav className="md:hidden bg-background border-t border-border animate-fade-in">
+        <nav className="lg:hidden bg-background border-t border-border animate-fade-in">
           <div className="flex flex-col px-6 py-6 gap-5">
             {navItems.map((item) => (
               <Link
